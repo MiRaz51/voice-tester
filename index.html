@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Herramienta profesional para evaluar y probar voces TTS gratuitas del navegador usando Web Speech API" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>Probador de Voces TTS | Web Speech API</title>
+  <!-- Estilos independientes del voice-tester (no depende del proyecto principal) -->
+  <link rel="stylesheet" href="standalone-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+  <header class="app-header">
+    <div class="header-content">
+      <h2><span class="brand">Probador</span> de Voces TTS</h2>
+      <p class="meta">Herramienta profesional para evaluar voces TTS gratuitas disponibles en el navegador usando Web Speech API</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="vt-grid">
+    <section class="card" id="wordsPanel">
+      <h2>Palabras de prueba</h2>
+      <div class="actions sticky" id="wordsControls">
+        <label class="inline" for="profileSelect">Perfil:
+          <select id="profileSelect">
+            <option value="completa" selected>Completa</option>
+            <option value="basico">Básico</option>
+            <option value="acentos">Acentos/Diacríticos</option>
+            <option value="grafemas">Grafemas especiales</option>
+            <option value="consonantes">Consonantes/Clusters</option>
+            <option value="diptongos">Diptongos/Hiatos</option>
+            <option value="homografia">Homografía/Acentuación</option>
+            <option value="numeros">Números/Fechas/Moneda</option>
+            <option value="abreviaturas">Abreviaturas/Siglas</option>
+            <option value="prosodia">Prosodia/Puntuación</option>
+            <option value="regionalismos">Regionalismos/Préstamos</option>
+            <option value="trabalenguas">Trabalenguas</option>
+            <option value="toponimos">Topónimos</option>
+          </select>
+        </label>
+        <button id="loadDefaultWords">Cargar lista por defecto</button>
+        <button id="clearWords">Limpiar lista</button>
+      </div>
+      <div class="status" id="currentWordStatus">
+        <div><strong>Palabra actual:</strong> <span id="currentWord">—</span></div>
+      </div>
+      <div class="actions buttons-row">
+        <button id="cycleVoicesRight">Recorrer todas las voces para esta palabra</button>
+      </div>
+      <textarea id="wordsInput" class="full" rows="8" placeholder="Ingrese una palabra por línea..."></textarea>
+      <div class="actions">
+        <button id="prevWord">◀ Anterior</button>
+        <button id="nextWord">Siguiente ▶</button>
+        <button id="stop">⏹ Detener</button>
+      </div>
+    </section>
+
+    <section class="card" id="voicesPanel">
+      <h2>Voces disponibles</h2>
+      <div class="row gap">
+        <div class="col">
+          <div class="actions sticky" style="margin-bottom:8px;">
+            <label class="inline" for="langFilter">Idioma:
+              <select id="langFilter">
+                <option value="es" selected>Español (es-*)</option>
+                <option value="en">Inglés (en-*)</option>
+                <option value="pt">Portugués (pt-*)</option>
+                <option value="fr">Francés (fr-*)</option>
+                <option value="de">Alemán (de-*)</option>
+                <option value="it">Italiano (it-*)</option>
+                <option value="ja">Japonés (ja-*)</option>
+                <option value="ko">Coreano (ko-*)</option>
+                <option value="zh">Chino (zh-*)</option>
+              </select>
+            </label>
+            <button id="refreshVoices">Recargar voces</button>
+            <button id="exportVoices">Exportar lista</button>
+          </div>
+          <div class="status" style="margin-bottom:8px;">
+            <div><strong>Voz actual:</strong> <span id="currentVoice">—</span></div>
+          </div>
+          <div class="actions buttons-row" style="margin-bottom:8px;">
+            <button id="cycleWords">Recorrer todas las palabras con esta voz</button>
+          </div>
+          <div class="voice-list" id="voiceList" role="listbox" aria-label="Lista de voces disponibles"></div>
+        </div>
+        <div class="col">
+          <div class="grid2">
+            <label>Velocidad (rate)
+              <input type="range" id="rate" min="0.5" max="1.5" step="0.05" value="0.9" />
+            </label>
+            <div class="value"><span id="rateVal">0.9</span></div>
+            <label>Tono (pitch)
+              <input type="range" id="pitch" min="0.5" max="2" step="0.05" value="1.0" />
+            </label>
+            <div class="value"><span id="pitchVal">1.0</span></div>
+            <label>Volumen
+              <input type="range" id="volume" min="0" max="1" step="0.05" value="1.0" />
+            </label>
+            <div class="value"><span id="volumeVal">1.0</span></div>
+          </div>
+          <div class="actions">
+            <label class="inline"><input type="checkbox" id="autoLang" checked /> Usar lang de la voz</label>
+            <label class="inline"><input type="checkbox" id="queue" /> Encolar (no cancelar anterior)</label>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section class="card">
+      <h2>Consola</h2>
+      <pre id="log" class="log" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div style="width: 100%; max-width: 980px; margin: 0 auto; text-align: center;">
+      <div style="font-size: 11px; margin-bottom: 4px;">Web Speech API — Este probador es local y no envía datos a servidores.</div>
+    </div>
+  </footer>
+  </div>
+
+  <!-- Región accesible para anuncios breves (no visible) -->
+  <div id="ariaLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
