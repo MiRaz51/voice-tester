@@ -6,6 +6,14 @@
   <meta name="description" content="Herramienta profesional para evaluar y probar voces TTS gratuitas del navegador usando Web Speech API" />
   <meta name="theme-color" content="#6366f1" />
   <title>Probador de Voces TTS | Web Speech API</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Voces TTS" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <!-- Estilos independientes del voice-tester (no depende del proyecto principal) -->
   <link rel="stylesheet" href="standalone-styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,5 +138,12 @@
   <div id="ariaLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <script src="main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="vtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#4338CA" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#vtGrad)" />
+  <rect x="116" y="206" width="38" height="100" rx="19" fill="#FFFFFF" opacity="0.92" />
+  <rect x="176" y="146" width="38" height="220" rx="19" fill="#38BDF8" />
+  <rect x="237" y="98" width="38" height="316" rx="19" fill="#FFFFFF" />
+  <rect x="298" y="146" width="38" height="220" rx="19" fill="#38BDF8" />
+  <rect x="358" y="206" width="38" height="100" rx="19" fill="#FFFFFF" opacity="0.92" />
+</svg>
